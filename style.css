@@ -553,6 +553,99 @@ body {
     padding: 0 20px;
 }
 
+.app-bar {
+    width: 100%;
+    max-width: 680px;
+    padding: 0 10px;
+    margin: -40px auto 50px;
+}
+
+.app-bar-link {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 28px 32px;
+    text-decoration: none;
+    background: linear-gradient(180deg, rgba(255, 0, 0, 0.08), rgba(0, 0, 0, 0.2));
+    border: 1px solid rgba(255, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app-bar-tag {
+    font-family: var(--pixel-font);
+    font-size: 0.55rem;
+    letter-spacing: 0.5em;
+    color: var(--accent);
+}
+
+.app-bar-title {
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    letter-spacing: 0.2em;
+    color: var(--fg);
+}
+
+.app-bar-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: #666;
+}
+
+.app-bar-glow {
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(circle at 20% 20%, rgba(255, 0, 0, 0.35), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.app-bar-link:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.app-bar-link:hover .app-bar-glow { opacity: 1; }
+
+@media (max-width: 768px) {
+    .app-bar {
+        margin: -20px auto 35px;
+    }
+
+    .app-bar-link {
+        padding: 22px 18px;
+    }
+
+    .app-bar-tag {
+        font-size: 0.5rem;
+        letter-spacing: 0.3em;
+    }
+
+    .app-bar-title {
+        letter-spacing: 0.12em;
+    }
+
+    .app-bar-sub {
+        font-size: 0.5rem;
+        letter-spacing: 0.14em;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-bar {
+        margin: -10px auto 30px;
+        padding: 0;
+    }
+
+    .app-bar-link {
+        padding: 20px 16px;
+    }
+}
+
 .glitch-title {
     font-family: var(--header-font);
     font-size: clamp(3rem, 15vw, 7rem);
