@@ -17,39 +17,59 @@ const progressStatus = document.querySelector('.progress-status');
 
 let audioCtx = null;
 let scareInterval;
+let streamTimer;
+let progressTimer;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 1. Initialize
 function init() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const width = window.innerWidth;
+    const pixelScale = width <= 480 ? 0.55 : width <= 768 ? 0.65 : 0.6;
+    canvas.width = Math.floor(window.innerWidth * pixelScale);
+    canvas.height = Math.floor(window.innerHeight * pixelScale);
+    ctx.imageSmoothingEnabled = false;
 }
 window.addEventListener('resize', init);
 init();
 
 // 2. Data Stream Logic (Starting Page Fuss)
 function startDataStream() {
+    if (prefersReducedMotion) {
+        progressStatus.textContent = 'HARVESTING_DATA: 100%';
+        return;
+    }
+
+    const isSmallScreen = window.matchMedia('(max-width: 768px)').matches;
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?/░▒▓█";
-    setInterval(() => {
+    const streamInterval = isSmallScreen ? 120 : 50;
+    const progressInterval = isSmallScreen ? 220 : 150;
+    const maxLines = isSmallScreen ? 25 : 50;
+    const lineLength = isSmallScreen ? 14 : 20;
+
+    clearInterval(streamTimer);
+    clearInterval(progressTimer);
+
+    streamTimer = setInterval(() => {
         if (!enterScreen.style.display || enterScreen.style.display !== 'none') {
             const line = document.createElement('div');
             line.style.opacity = Math.random();
             let text = "";
-            for (let i = 0; i < 20; i++) text += chars[Math.floor(Math.random() * chars.length)];
+            for (let i = 0; i < lineLength; i++) text += chars[Math.floor(Math.random() * chars.length)];
             line.textContent = text;
             bootLog.appendChild(line);
-            if (bootLog.childNodes.length > 50) bootLog.removeChild(bootLog.firstChild);
+            if (bootLog.childNodes.length > maxLines) bootLog.removeChild(bootLog.firstChild);
         }
-    }, 50);
+    }, streamInterval);
 
     let progress = 0;
-    const interval = setInterval(() => {
+    progressTimer = setInterval(() => {
         progress += Math.floor(Math.random() * 2);
         if (progress > 100) {
             progress = 100;
-            clearInterval(interval);
+            clearInterval(progressTimer);
         }
         progressStatus.textContent = `HARVESTING_DATA: ${progress}%`;
-    }, 150);
+    }, progressInterval);
 }
 
 // 3. Audio Engine
@@ -107,6 +127,8 @@ function drawScare() {
 // 5. State Transitions
 function triggerScare() {
     enterScreen.style.display = 'none';
+    clearInterval(streamTimer);
+    clearInterval(progressTimer);
     jumpscare.classList.add('active');
     jumpscare.style.display = 'flex';
     
