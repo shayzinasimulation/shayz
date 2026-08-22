@@ -251,6 +251,12 @@ def main(icons_dir):
     m16.save(f"{icons_dir}/favicon-16.png", optimize=True)
     m32.save(f"{icons_dir}/favicon-32.png", optimize=True)
 
+    # A large transparent cut for Google Search, which recommends an icon
+    # larger than 48x48 and rasterizes from whatever rel="icon" offers. 256 is
+    # 32x8, so the integer upscale keeps every pixel square; transparency lets
+    # it sit on both the light and dark SERP surfaces.
+    nearest(m32, 8).save(f"{icons_dir}/favicon-256.png", optimize=True)
+
     # ── .ico with three real, separately-drawn sizes
     write_ico(f"{icons_dir}/favicon.ico", [m16, m32, m48])
 
