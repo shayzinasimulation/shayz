@@ -1,0 +1,63 @@
+# https://shayz.world/robots.txt
+#
+# Everything here is public and meant to be indexed, including /icons/ —
+# social and AI crawlers need og.png to build a preview card.
+# There are no Disallow rules, so no Allow override is needed for them.
+
+User-agent: *
+Allow: /
+
+# ── AI answer engines ────────────────────────────────────────────
+# These are named explicitly rather than left to the wildcard. Several
+# publishers block them by default, and some of these agents treat an
+# absent explicit rule conservatively. Naming them is an unambiguous
+# opt-in to being cited in AI answers and overviews.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+Sitemap: https://shayz.world/sitemap.xml
