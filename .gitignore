@@ -28,3 +28,10 @@
 *.log
 .env
 .env.*
+
+# Build-only font blobs for tools/build_icons.py. The site loads these faces
+# from Google Fonts at runtime, so shipping them here would just be ~110KB of
+# dead weight served on the public domain. tools/build_icons.py documents how
+# to fetch them and warns loudly if they're absent.
+/tools/*.ttf
+/tools/*.woff2

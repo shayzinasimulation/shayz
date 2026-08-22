@@ -95,14 +95,22 @@ body::before {
   to { opacity: 0; visibility: hidden; }
 }
 
+/* The mark is pixel art and carries its own palette, so no `color` here —
+   it is not a currentColor glyph.
+
+   The size must stay an INTEGER multiple of the 32-unit grid (96 = 32x3),
+   otherwise nearest-neighbour upscaling renders some pixels 3 device-px wide
+   and others 2, which reads as a wobble. image-rendering keeps them square;
+   without it some renderers smooth an upscaled inline SVG. */
 .curtain__mark {
-  width: 68px; height: 68px;
-  color: var(--ochre);
+  width: 96px; height: 96px;
+  image-rendering: pixelated;
   animation: breathe 1800ms var(--settle) infinite;
 }
+/* Opacity only — a fractional scale() would resample the pixel grid. */
 @keyframes breathe {
-  0%, 100% { opacity: 0.38; transform: scale(0.96); }
-  50%      { opacity: 1;    transform: scale(1);    }
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
 }
 .curtain.is-lifting { opacity: 0; animation: none; }
 .curtain.is-done    { display: none; }
