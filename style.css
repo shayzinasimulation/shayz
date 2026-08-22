@@ -96,13 +96,13 @@ body::before {
 }
 
 .curtain__mark {
-  width: 46px; height: 46px;
-  opacity: 0;
-  animation: breathe 1600ms var(--settle) infinite;
+  width: 68px; height: 68px;
+  color: var(--ochre);
+  animation: breathe 1800ms var(--settle) infinite;
 }
 @keyframes breathe {
-  0%, 100% { opacity: 0.32; transform: scale(0.97); }
-  50%      { opacity: 0.80; transform: scale(1);    }
+  0%, 100% { opacity: 0.38; transform: scale(0.96); }
+  50%      { opacity: 1;    transform: scale(1);    }
 }
 .curtain.is-lifting { opacity: 0; animation: none; }
 .curtain.is-done    { display: none; }
@@ -421,6 +421,18 @@ body.is-ready .footer   { animation-delay: 220ms; }
   font-size: 1.75rem;
   line-height: 1.1;
   letter-spacing: -0.01em;
+}
+
+/* Alphanumeric product names get the sans face. In Instrument Serif
+   "Angel0x1" renders with a zero and a one that are near-identical to
+   an O and an l — unacceptable ambiguity in a brand name someone may
+   need to type. Tabular figures keep the digits unmistakable. */
+.hero__name--code {
+  font-family: var(--sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.005em;
 }
 .hero__desc {
   display: block;

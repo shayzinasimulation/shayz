@@ -1,10 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- shayz — the louvred disc. Reinterprets the slatted head of the
+       original pixel-art mark; the torso is dropped.
+
+       The slats are painted in paper rather than masked out: visually
+       identical over the opaque background, but needs no mask/clipPath,
+       so it renders the same in every favicon consumer.
+
+       Three ochre bars split by two gaps, and the gaps stop short of the
+       rim so the circular silhouette never breaks. Verified at 16x16. -->
   <rect width="64" height="64" fill="#F5F1E5"/>
-  <defs><clipPath id="cm"><circle cx="32" cy="32" r="26"/></clipPath></defs>
-  <g clip-path="url(#cm)" fill="#B8763A">
-    <rect x="5.5" y="2" width="9.5" height="60"/>
-    <rect x="20" y="2" width="9.5" height="60"/>
-    <rect x="34.5" y="2" width="9.5" height="60"/>
-    <rect x="49" y="2" width="9.5" height="60"/>
+  <circle cx="32" cy="32" r="26" fill="#B8763A"/>
+  <g fill="#F5F1E5">
+    <rect x="18.5" y="13" width="7" height="38" rx="2"/>
+    <rect x="38.5" y="13" width="7" height="38" rx="2"/>
   </g>
 </svg>
