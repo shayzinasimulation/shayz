@@ -254,6 +254,12 @@ def main(icons_dir):
     # ── .ico with three real, separately-drawn sizes
     write_ico(f"{icons_dir}/favicon.ico", [m16, m32, m48])
 
+    # Also at the site root. Browsers, crawlers and link-preview bots request
+    # /favicon.ico directly without reading <link> tags, so this copy is not
+    # redundant — and writing it here keeps it from going stale on a rebuild.
+    root = os.path.dirname(os.path.abspath(icons_dir))
+    write_ico(os.path.join(root, "favicon.ico"), [m16, m32, m48])
+
     # ── platform icons: opaque, padded so maskable crops stay safe.
     #    The 512 serves purpose "maskable" in the manifest, so it is held to
     #    75% of the canvas — inside Android's 80% safe circle.
