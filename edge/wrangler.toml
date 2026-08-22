@@ -1,0 +1,17 @@
+# Cloudflare Worker for shayz.world markdown content negotiation.
+#
+# Inert until deployed — see the header comment in negotiate.mjs for the
+# DNS prerequisites. Deploy with: npx wrangler deploy
+name = "shayz-negotiate"
+main = "negotiate.mjs"
+compatibility_date = "2026-08-23"
+
+# Negotiation applies to the HTML pages and their .md twins. Assets
+# (/icons/*, /style.css, /script.js) are left to the origin untouched.
+routes = [
+  { pattern = "shayz.world/", zone_name = "shayz.world" },
+  { pattern = "shayz.world/about", zone_name = "shayz.world" },
+  { pattern = "shayz.world/contact", zone_name = "shayz.world" },
+  { pattern = "shayz.world/privacy", zone_name = "shayz.world" },
+  { pattern = "shayz.world/*.md", zone_name = "shayz.world" },
+]

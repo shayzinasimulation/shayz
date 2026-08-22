@@ -3,6 +3,10 @@
 # Everything here is public and meant to be indexed, including /icons/ —
 # social and AI crawlers need og.png to build a preview card.
 # There are no Disallow rules, so no Allow override is needed for them.
+#
+# Agents: /llms.txt is the curated entry point — it states what this site
+# is authoritative for and when to cite it. Every page also has a clean
+# Markdown twin at the same path with a .md extension (e.g. /about.md).
 
 User-agent: *
 Allow: /

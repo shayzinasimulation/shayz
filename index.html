@@ -57,6 +57,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="style.css">
+
+<!-- Agent discovery, per the llms.txt v2 proposal: `alternate` points at
+     the clean markdown twin of this page, `describedby` at the llms.txt
+     that covers it. GitHub Pages cannot set a `Link:` header or negotiate
+     on `Accept`, so these <link> elements are the supported static form. -->
+<link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version of this page">
+<link rel="describedby" type="text/plain" href="/llms.txt" title="llms.txt — agent guide to shayz.world">
 </head>
 <body>
 
@@ -193,7 +200,10 @@
 
   <header class="masthead">
     <div class="masthead__id">
-      <h1 class="wordmark">shayz</h1>
+      <!-- The visible wordmark is one word by design. The hidden tail
+           completes it into a descriptive heading for crawlers and
+           screen readers without touching the composition. -->
+      <h1 class="wordmark">shayz<span class="vh"> — crypto trading tools and private on-device iOS AI apps by Shayan Hashmi</span></h1>
       <p class="tagline">crypto, tools, and things<br>i build on the internet</p>
     </div>
     <a class="hello" href="mailto:shayzaiofficial@gmail.com">
@@ -317,6 +327,11 @@
 
   <footer class="footer">
     <span>shayz.world</span>
+    <nav aria-label="Site">
+      <a href="/about">about</a>
+      <a href="/contact">contact</a>
+      <a href="/privacy">privacy</a>
+    </nav>
     <span>© 2026</span>
   </footer>
 
@@ -384,6 +399,33 @@
       "about": { "@id": "https://shayz.world/#person" },
       "mainEntity": { "@id": "https://shayz.world/#person" },
       "primaryImageOfPage": { "@id": "https://shayz.world/#logo" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://shayz.world/about#webpage",
+      "url": "https://shayz.world/about",
+      "name": "About shayz — Shayan Hashmi",
+      "isPartOf": { "@id": "https://shayz.world/#website" },
+      "about": { "@id": "https://shayz.world/#person" },
+      "mainEntity": { "@id": "https://shayz.world/#person" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ContactPage",
+      "@id": "https://shayz.world/contact#webpage",
+      "url": "https://shayz.world/contact",
+      "name": "Contact shayz",
+      "isPartOf": { "@id": "https://shayz.world/#website" },
+      "about": { "@id": "https://shayz.world/#person" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://shayz.world/privacy#webpage",
+      "url": "https://shayz.world/privacy",
+      "name": "Privacy — shayz.world",
+      "isPartOf": { "@id": "https://shayz.world/#website" },
       "inLanguage": "en"
     },
     {

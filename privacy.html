@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Privacy — shayz.world</title>
+<meta name="description" content="Privacy on shayz.world: no analytics, no cookies, no tracking scripts, no accounts. What the static host logs, what Google Fonts sees, and how the on-device iOS apps handle your data.">
+<link rel="canonical" href="https://shayz.world/privacy">
+<meta name="theme-color" content="#F5F1E5">
+<meta name="color-scheme" content="light">
+<meta name="author" content="Shayan Hashmi">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shayz.world/privacy">
+<meta property="og:site_name" content="shayz">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Privacy — shayz.world">
+<meta property="og:description" content="No analytics, no cookies, no tracking. What is and isn't collected, stated plainly.">
+<meta property="og:image" content="https://shayz.world/icons/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@shayzxbt">
+<meta name="twitter:creator" content="@shayzxbt">
+<meta name="twitter:image" content="https://shayz.world/icons/og.png">
+
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-256.png" sizes="256x256" type="image/png">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/icons/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/icons/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css">
+
+<link rel="alternate" type="text/markdown" href="/privacy.md" title="Markdown version of this page">
+<link rel="describedby" type="text/plain" href="/llms.txt" title="llms.txt — agent guide to shayz.world">
+</head>
+<body class="is-ready">
+
+<div class="page">
+
+  <a class="back" href="/">← shayz.world</a>
+
+  <header>
+    <h1 class="page-title">Privacy<span class="vh"> on shayz.world — no cookies, no analytics, no tracking</span></h1>
+    <p class="page-sub">Last updated 23 August 2026.</p>
+  </header>
+
+  <main class="prose">
+
+    <h2>This website</h2>
+    <p>
+      <strong>shayz.world sets no cookies, runs no analytics, and loads no tracking
+      scripts.</strong> There is no Google Analytics, no tag manager, no advertising
+      pixel, no heatmap tool, and no A/B testing service. There is nothing to opt out of
+      and no consent banner, because nothing is being collected to consent to.
+    </p>
+    <p>
+      This isn't only a promise — it's enforced in the markup. Every page ships a
+      <strong>Content-Security-Policy</strong> that restricts what the browser is
+      permitted to load. Third-party scripts are blocked by the policy itself, so even a
+      well-intentioned future addition would fail to execute rather than quietly start
+      collecting data.
+    </p>
+    <p>
+      The site has no accounts, no login, no comment system, and no forms. It never asks
+      for your name, your email, or your wallet address, and it cannot connect to a
+      wallet. Nobody's identity is knowable to me from a visit.
+    </p>
+
+    <h2>What the host and CDN see</h2>
+    <p>
+      The site is served as static files by <strong>GitHub Pages</strong>, which sits
+      behind a CDN. Like any web server, that infrastructure processes standard request
+      data — your IP address, user-agent string, requested path, and timestamp — in
+      order to deliver the page and to protect against abuse. This is handled by GitHub,
+      not by me: <strong>I have no access to server logs, no dashboard, and no
+      visitor-level data of any kind.</strong> I genuinely cannot tell you how many
+      people visited this page.
+    </p>
+    <p>
+      GitHub's handling of that data is governed by the
+      <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">GitHub Privacy Statement</a>.
+    </p>
+
+    <h2>Fonts</h2>
+    <p>
+      Two typefaces, Instrument Sans and Instrument Serif, are loaded from
+      <strong>Google Fonts</strong>. Fetching them means your browser makes a request to
+      Google's servers, which exposes your IP address and user-agent to Google as a
+      normal consequence of any cross-origin request. Google states that Google Fonts
+      does not set cookies and does not use the requests for advertising profiling.
+      No other third party receives a request from this site.
+    </p>
+    <p>
+      If you'd rather not contact Google at all, a content blocker will stop the font
+      request; the page is designed to remain fully readable in its fallback faces.
+    </p>
+
+    <h2>Outbound links</h2>
+    <p>
+      Most of what's on the homepage points somewhere else — X, YouTube, Discord,
+      Telegram, GitHub, Hugging Face, and several crypto tools. Once you follow a link,
+      you're on that platform and its privacy policy applies, not this one. Some of the
+      crypto tool links are <strong>referral links</strong>, meaning the destination may
+      credit me for the signup; that happens on their side, and I receive no personal
+      information about you from it. Outbound links carry
+      <code>rel="noopener noreferrer"</code>, which withholds the referring URL.
+    </p>
+
+    <h2>The iOS apps</h2>
+    <p>
+      <strong>Angel0x1</strong> and <strong>Red Angel</strong> are designed so that
+      privacy is a structural property rather than a policy. Both run their AI models
+      <strong>on the device</strong>. Your journal entries, conversations, and prompts
+      are processed locally and stored locally. There is no account to create, no
+      server-side inference, and no backend that receives your content — which is why
+      both apps continue working in airplane mode.
+    </p>
+    <p>
+      Because your data stays on your device, deleting it is entirely in your hands:
+      removing an entry removes it, and deleting the app removes everything. I hold no
+      copy, so there is nothing for me to delete on request and no export I could
+      produce. If either app ever adds a feature that genuinely requires a network call,
+      that will be disclosed in the app before the feature does anything.
+    </p>
+    <p>
+      Apps distributed through the App Store are subject to Apple's own reporting: Apple
+      may share aggregate download and crash statistics with me as the developer. That
+      data is anonymised and never identifies an individual user.
+    </p>
+
+    <h2>Email</h2>
+    <p>
+      If you email <a href="mailto:shayzaiofficial@gmail.com">shayzaiofficial@gmail.com</a>,
+      I keep that correspondence in order to reply and to remember context if you write
+      again. I don't add senders to a mailing list — there isn't one — and I don't pass
+      addresses to anyone. Ask me to delete a thread and I will.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      Depending on where you live, you may have rights to access, correct, or delete
+      personal data held about you, or to object to its processing. Since the only
+      personal data I hold is email correspondence you chose to send me, a request
+      almost always resolves to "delete this thread". Write to the address above and
+      I'll confirm when it's done.
+    </p>
+    <p>
+      This page has no legalese because there is no data operation complex enough to
+      need it. If that changes, this page changes first, and the date at the top will
+      tell you when.
+    </p>
+
+  </main>
+
+  <footer class="footer">
+    <span>shayz.world</span>
+    <nav aria-label="Site">
+      <a href="/">home</a>
+      <a href="/about">about</a>
+      <a href="/contact">contact</a>
+    </nav>
+    <span>© 2026</span>
+  </footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://shayz.world/privacy#webpage",
+  "url": "https://shayz.world/privacy",
+  "name": "Privacy — shayz.world",
+  "description": "Privacy on shayz.world: no analytics, no cookies, no tracking scripts, no accounts, and on-device processing in the iOS apps.",
+  "inLanguage": "en",
+  "isPartOf": { "@id": "https://shayz.world/#website" },
+  "dateModified": "2026-08-23",
+  "about": { "@id": "https://shayz.world/#person" },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "shayz", "item": "https://shayz.world/" },
+      { "@type": "ListItem", "position": 2, "name": "Privacy", "item": "https://shayz.world/privacy" }
+    ]
+  }
+}
+</script>
+
+</body>
+</html>
