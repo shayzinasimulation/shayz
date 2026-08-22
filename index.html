@@ -41,8 +41,12 @@
 
 <!-- Root-relative so these resolve identically from any URL. The bare
      /favicon.ico is not redundant: browsers, crawlers and link-preview
-     bots request that exact path without ever reading these tags. -->
+     bots request that exact path without ever reading these tags.
+     The 256 exists for Google Search, which wants an icon larger than
+     48x48 — without it the largest raster on offer was 32x32. Keep these
+     URLs stable; Google won't refresh an icon whose URL keeps moving. -->
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/favicon-256.png" sizes="256x256" type="image/png">
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
