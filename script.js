@@ -1,207 +1,131 @@
-// ========================================
-// SHAYZ.WORLD - Experience Engine
-// ========================================
+// ============================================================
+// shayz.world
+// Two jobs: lift the curtain, and stop the page lurching when
+// one row closes as another opens.
+//
+// The accordion itself needs no JS — <details name="hub"> is
+// natively one-open-at-a-time, and the height animation is CSS.
+// ============================================================
 
-const enterScreen = document.getElementById('enter-screen');
-const wakeTrigger = document.getElementById('wake-trigger');
-const bootLog = document.getElementById('boot-log');
-const jumpscare = document.getElementById('jumpscare');
-const revealScreen = document.getElementById('reveal-screen');
-const mainHub = document.getElementById('main-hub');
-const canvas = document.getElementById('scare-canvas');
-const ctx = canvas.getContext('2d');
-const cursor = document.getElementById('custom-cursor');
-const moreTrigger = document.getElementById('more-trigger');
-const hubDropdown = document.getElementById('hub-dropdown');
-const progressStatus = document.querySelector('.progress-status');
+(function () {
+  'use strict';
 
-let audioCtx = null;
-let scareInterval;
-let streamTimer;
-let progressTimer;
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CAP_MS    = 700;   // hard ceiling — fonts never stall the page
+  var FLOOR_MS  = 180;   // below this the curtain reads as a flash
+  var FADE_MS   = 520;   // must match the .curtain transition
+  var INSTANT_MS = 120;  // repeat visit within the tab
+  var SEEN_KEY  = 'shayz:seen';
 
-// 1. Initialize
-function init() {
-    const width = window.innerWidth;
-    const pixelScale = width <= 480 ? 0.55 : width <= 768 ? 0.65 : 0.6;
-    canvas.width = Math.floor(window.innerWidth * pixelScale);
-    canvas.height = Math.floor(window.innerHeight * pixelScale);
-    ctx.imageSmoothingEnabled = false;
-}
-window.addEventListener('resize', init);
-init();
+  // ── scroll anchoring ─────────────────────────────────────
+  // Exclusive <details> means opening a lower row collapses an
+  // upper one in the same frame. Everything below the collapse
+  // jumps up by its height, so the row you clicked slides out
+  // from under the cursor. Correct scrollTop by the delta.
+  //
+  // Registered before the curtain logic and unconditionally —
+  // it must survive the repeat-visit early return below.
+  var rows = document.querySelectorAll('.row');
 
-// 2. Data Stream Logic (Starting Page Fuss)
-function startDataStream() {
-    if (prefersReducedMotion) {
-        progressStatus.textContent = 'HARVESTING_DATA: 100%';
-        return;
+  Array.prototype.forEach.call(rows, function (row) {
+    var summary = row.querySelector('.row__summary');
+    if (!summary) return;
+
+    summary.addEventListener('click', function () {
+      // Only a row that is about to OPEN can displace anything.
+      if (row.open) return;
+
+      var openRow = document.querySelector('.row[open]');
+      if (!openRow || openRow === row) return;
+
+      // Is the collapsing row above the one being clicked?
+      var openTop = openRow.getBoundingClientRect().top;
+      var thisTop = row.getBoundingClientRect().top;
+      if (openTop >= thisTop) return;
+
+      var before = row.getBoundingClientRect().top;
+
+      // Read after the browser has applied the state change.
+      requestAnimationFrame(function () {
+        var after = row.getBoundingClientRect().top;
+        var delta = after - before;
+        if (delta) window.scrollBy(0, delta);
+      });
+    });
+  });
+
+  // Esc closes whatever is open, and returns focus to its summary.
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    var open = document.querySelector('.row[open]');
+    if (!open) return;
+    open.removeAttribute('open');
+    var summary = open.querySelector('.row__summary');
+    if (summary) summary.focus();
+  });
+
+  // ── the curtain ──────────────────────────────────────────
+  var curtain = document.getElementById('curtain');
+  if (!curtain) {
+    document.body.classList.add('is-ready');
+    return;
+  }
+
+  // sessionStorage throws outright in some privacy modes. A storage
+  // failure must never be the reason an opaque overlay stays up.
+  function seen() {
+    try { return sessionStorage.getItem(SEEN_KEY) === '1'; }
+    catch (e) { return false; }
+  }
+  function markSeen() {
+    try { sessionStorage.setItem(SEEN_KEY, '1'); }
+    catch (e) { /* private mode: it simply plays again next time */ }
+  }
+
+  var lifted = false;
+
+  function lift(fadeMs) {
+    if (lifted) return;
+    lifted = true;
+    markSeen();
+
+    curtain.classList.add('is-lifting');
+    document.body.classList.add('is-ready');
+
+    // Remove it outright once faded — a stuck overlay can never be
+    // allowed to eat clicks. Whichever fires first wins.
+    var done = false;
+    function drop() {
+      if (done) return;
+      done = true;
+      curtain.classList.add('is-done');
+      if (curtain.parentNode) curtain.parentNode.removeChild(curtain);
     }
+    curtain.addEventListener('transitionend', drop, { once: true });
+    setTimeout(drop, fadeMs + 80);
+  }
 
-    const isSmallScreen = window.matchMedia('(max-width: 768px)').matches;
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?/░▒▓█";
-    const streamInterval = isSmallScreen ? 120 : 50;
-    const progressInterval = isSmallScreen ? 220 : 150;
-    const maxLines = isSmallScreen ? 25 : 50;
-    const lineLength = isSmallScreen ? 14 : 20;
+  // Repeat visit in this tab: no curtain worth the name.
+  if (seen()) {
+    curtain.classList.add('is-instant');
+    lift(INSTANT_MS);
+    return;
+  }
 
-    clearInterval(streamTimer);
-    clearInterval(progressTimer);
+  // First visit: fonts ready or the cap, whichever lands first —
+  // but never sooner than the floor, so it can't strobe.
+  var started = Date.now();
 
-    streamTimer = setInterval(() => {
-        if (!enterScreen.style.display || enterScreen.style.display !== 'none') {
-            const line = document.createElement('div');
-            line.style.opacity = Math.random();
-            let text = "";
-            for (let i = 0; i < lineLength; i++) text += chars[Math.floor(Math.random() * chars.length)];
-            line.textContent = text;
-            bootLog.appendChild(line);
-            if (bootLog.childNodes.length > maxLines) bootLog.removeChild(bootLog.firstChild);
-        }
-    }, streamInterval);
+  function liftWhenSettled() {
+    var waited = Date.now() - started;
+    var remaining = Math.max(0, FLOOR_MS - waited);
+    setTimeout(function () { lift(FADE_MS); }, remaining);
+  }
 
-    let progress = 0;
-    progressTimer = setInterval(() => {
-        progress += Math.floor(Math.random() * 2);
-        if (progress > 100) {
-            progress = 100;
-            clearInterval(progressTimer);
-        }
-        progressStatus.textContent = `HARVESTING_DATA: ${progress}%`;
-    }, progressInterval);
-}
+  setTimeout(liftWhenSettled, CAP_MS);
 
-// 3. Audio Engine
-function playTerrorSound() {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const duration = 1.0;
-    const masterGain = audioCtx.createGain();
-    masterGain.gain.setValueAtTime(1.8, audioCtx.currentTime);
-    masterGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-    masterGain.connect(audioCtx.destination);
-
-    const osc = audioCtx.createOscillator();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(60, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(10, audioCtx.currentTime + duration);
-    osc.connect(masterGain);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
-
-    const screech = audioCtx.createOscillator();
-    screech.type = 'square';
-    screech.frequency.setValueAtTime(1000, audioCtx.currentTime);
-    screech.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.5);
-    screech.connect(masterGain);
-    screech.start();
-    screech.stop(audioCtx.currentTime + 0.5);
-}
-
-// 4. Jumpscare Visuals
-function drawScare() {
-    if (!jumpscare.classList.contains('active')) return;
-    ctx.fillStyle = Math.random() > 0.85 ? '#fff' : '#000';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = Math.random() * 40;
-    
-    ctx.beginPath();
-    ctx.arc(cx + (Math.random()-0.5)*100, cy + (Math.random()-0.5)*100, 200 + Math.random()*100, 0, Math.PI*2);
-    ctx.stroke();
-
-    // Red eyes
-    ctx.fillStyle = '#f00';
-    ctx.beginPath();
-    ctx.arc(cx - 100 + (Math.random()-0.5)*40, cy - 50, 20 + Math.random()*30, 0, Math.PI*2);
-    ctx.arc(cx + 100 + (Math.random()-0.5)*40, cy - 50, 20 + Math.random()*30, 0, Math.PI*2);
-    ctx.fill();
-
-    scareInterval = requestAnimationFrame(drawScare);
-}
-
-// 5. State Transitions
-function triggerScare() {
-    enterScreen.style.display = 'none';
-    clearInterval(streamTimer);
-    clearInterval(progressTimer);
-    jumpscare.classList.add('active');
-    jumpscare.style.display = 'flex';
-    
-    playTerrorSound();
-    drawScare();
-    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-
-    setTimeout(() => {
-        jumpscare.classList.remove('active');
-        jumpscare.style.display = 'none';
-        cancelAnimationFrame(scareInterval);
-        
-        revealScreen.style.display = 'flex';
-        setTimeout(() => revealScreen.classList.add('reveal-active'), 100);
-
-        setTimeout(() => {
-            revealScreen.style.opacity = '0';
-            setTimeout(() => {
-                revealScreen.style.display = 'none';
-                mainHub.style.display = 'flex';
-                document.body.style.overflowY = 'auto';
-            }, 1000);
-        }, 3500);
-    }, 850);
-}
-
-wakeTrigger.addEventListener('click', triggerScare);
-wakeTrigger.addEventListener('touchstart', triggerScare, { passive: true });
-
-// 6. Hub Dynamics (Desktop only)
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.addEventListener('mousemove', (e) => {
-        if (cursor) {
-            cursor.style.left = e.clientX + 'px';
-            cursor.style.top = e.clientY + 'px';
-        }
-        
-        if (mainHub.style.display === 'flex') {
-            const x = (e.clientX / window.innerWidth - 0.5) * 15;
-            const y = (e.clientY / window.innerHeight - 0.5) * 15;
-            const linksContainer = document.querySelector('.links-container');
-            if (linksContainer) {
-                linksContainer.style.transform = `translate(${x}px, ${y}px)`;
-            }
-        }
-    });
-}
-
-// Magnetic links (Desktop only)
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const magnets = document.querySelectorAll('.magnetic');
-    magnets.forEach(m => {
-        m.addEventListener('mousemove', (e) => {
-            const rect = m.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            m.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.02)`;
-            document.body.classList.add('cursor-hover');
-        });
-        m.addEventListener('mouseleave', () => {
-            m.style.transform = '';
-            document.body.classList.remove('cursor-hover');
-        });
-    });
-}
-
-moreTrigger.addEventListener('click', () => {
-    hubDropdown.classList.toggle('show');
-    moreTrigger.querySelector('.link-sub').textContent = 
-        hubDropdown.classList.contains('show') ? 'COLLAPSE NETWORK' : 'PROJECTS & SOURCE';
-});
-
-// Start the starting page fuss
-window.onload = () => {
-    startDataStream();
-};
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(liftWhenSettled).catch(liftWhenSettled);
+  } else {
+    liftWhenSettled();
+  }
+})();

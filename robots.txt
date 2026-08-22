@@ -1,0 +1,8 @@
+# https://shayz.world/robots.txt
+# Everything is public and indexable, including /icons/ — social preview
+# crawlers need og.png. No Disallow rules, so nothing needs an Allow override.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://shayz.world/sitemap.xml

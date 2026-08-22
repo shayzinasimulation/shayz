@@ -1,0 +1,30 @@
+# This repo IS the published site: GitHub Pages serves the repo root verbatim.
+# Anything committed here is fetchable at https://shayz.world/<path>.
+# Default to ignoring local state — nothing here is worth leaking.
+
+# macOS cruft
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# local preview tool state (SQLite db + -shm/-wal sidecars, preview-*.log)
+/.freebuff/
+
+# browser automation snapshots and console logs from local testing
+/.playwright-mcp/
+
+# Claude Code local state: settings.local.json (machine-specific) and
+# worktrees/ (full nested checkouts of this repo — never commit those)
+/.claude/
+
+# editor / OS noise
+*.swp
+*~
+.idea/
+.vscode/
+
+# logs and secrets (defensive — a static site should never need these)
+*.log
+.env
+.env.*
