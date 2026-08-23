@@ -468,6 +468,127 @@ class LlmsTxt(unittest.TestCase):
         self.assertIn("llms.txt", read("robots.txt"))
 
 
+class BrandDiscoverability(unittest.TestCase):
+    """Audit item 4 — a branded query must resolve to this domain.
+
+    "shayz" alone is generic and contested. "shayz.crypto" is the real
+    asset: it is the Instagram and YouTube handle with an established
+    audience, so it is the query most likely to be typed by someone
+    looking for this person. A string that appears only in an href or
+    buried in JSON-LD is not what a search engine matches a branded
+    query against — it has to be in the title, description and heading.
+    """
+
+    HANDLE = "shayz.crypto"
+
+    def test_handle_is_in_the_homepage_title(self):
+        title = re.search(r"<title>(.*?)</title>", read("index.html"), re.S | re.I).group(1)
+        self.assertIn(
+            self.HANDLE, title,
+            f"the strongest branded query must be in the title, got {title!r}",
+        )
+
+    def test_handle_is_in_the_homepage_description(self):
+        desc = re.search(
+            r'<meta\s+name="description"\s+content="([^"]+)"', read("index.html"), re.I
+        ).group(1)
+        self.assertIn(self.HANDLE, desc)
+
+    def test_handle_is_in_the_homepage_h1(self):
+        h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", read("index.html"), flags=re.S | re.I)
+        self.assertIn(self.HANDLE, visible_text(h1.group(1)))
+
+    def test_handle_is_in_the_open_graph_and_twitter_titles(self):
+        markup = read("index.html")
+        for prop, attr in (("og:title", "property"), ("twitter:title", "name")):
+            with self.subTest(tag=prop):
+                value = re.search(
+                    rf'<meta\s+{attr}="{prop}"\s+content="([^"]+)"', markup, re.I
+                ).group(1)
+                self.assertIn(self.HANDLE, value)
+
+    def test_about_page_targets_the_handle_too(self):
+        """/about is the page that should rank for an identity query."""
+        markup = read("about.html")
+        title = re.search(r"<title>(.*?)</title>", markup, re.S | re.I).group(1)
+        self.assertIn(self.HANDLE, title)
+        h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", markup, flags=re.S | re.I)
+        self.assertIn(self.HANDLE, visible_text(h1.group(1)))
+
+    def test_all_handle_variants_are_declared_as_alternate_names(self):
+        """Covers the spellings people actually type into a search box."""
+        person = next(
+            node for node in json_ld_blocks(read("index.html"))[0]["@graph"]
+            if node.get("@type") == "Person"
+        )
+        names = {name.lower() for name in person["alternateName"]}
+        for variant in ("shayz", "shayz.crypto", "shayzcrypto", "shayzxbt"):
+            with self.subTest(variant=variant):
+                self.assertIn(variant, names)
+
+    def test_faq_answers_the_identity_question_explicitly(self):
+        """What an AI answer engine can quote verbatim."""
+        faq = next(
+            node for node in json_ld_blocks(read("index.html"))[0]["@graph"]
+            if node.get("@type") == "FAQPage"
+        )
+        questions = " ".join(entry["name"].lower() for entry in faq["mainEntity"])
+        self.assertIn(
+            self.HANDLE, questions,
+            "the FAQ should answer a question naming the handle",
+        )
+        answers = " ".join(
+            entry["acceptedAnswer"]["text"].lower() for entry in faq["mainEntity"]
+        )
+        self.assertIn("shayz.world", answers, "an answer must name the canonical domain")
+
+    def test_instagram_is_declared_as_a_same_as_profile(self):
+        """sameAs is how the handle gets tied to this domain."""
+        person = next(
+            node for node in json_ld_blocks(read("index.html"))[0]["@graph"]
+            if node.get("@type") == "Person"
+        )
+        joined = " ".join(person["sameAs"])
+        self.assertIn("instagram.com/shayz.crypto", joined)
+        self.assertIn("youtube.com/@shayz.crypto", joined)
+
+    def test_llms_txt_leads_with_the_handle(self):
+        """An agent resolving "who is shayz.crypto" should hit it immediately."""
+        body = read("llms.txt")
+        summary = re.search(r"(?m)^>\s*(.+)$", body).group(1)
+        self.assertIn(self.HANDLE, summary)
+
+    def test_markdown_twins_carry_the_handle(self):
+        for twin in ("index.md", "about.md"):
+            with self.subTest(file=twin):
+                self.assertIn(self.HANDLE, read(twin))
+
+    def test_no_page_claims_a_follower_count(self):
+        """Product decision: a hardcoded count goes stale silently.
+
+        The platforms already show a live number. If this is ever revisited,
+        it needs a refresh process, not just a literal in a static file.
+        """
+        for filename in list(PAGES.values()) + ["404.html", "llms.txt"]:
+            with self.subTest(page=filename):
+                body = read(filename)
+                self.assertNotIn(
+                    "interactionStatistic", body,
+                    "follower counts were deliberately left out — they go stale",
+                )
+                self.assertNotRegex(
+                    body, r"\b\d{2,3}[.,]?\d*\s*[kK]\s+(?:followers|subs)",
+                    f"{filename} hardcodes a follower count",
+                )
+
+    def test_instagram_row_copy_is_unchanged(self):
+        """Product decision: the homepage rows stay exactly as they were."""
+        self.assertIn(
+            '<span class="entry__desc">work in progress</span>', read("index.html"),
+            "the Instagram row copy is deliberately untouched — ask before changing it",
+        )
+
+
 class TrustAnchorPages(unittest.TestCase):
     """Audit item 6 — about / contact / privacy."""
 

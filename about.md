@@ -1,13 +1,14 @@
 # About
 
-> Who runs shayz.world, and what I actually build.
+> shayz.crypto, shayz and @shayzxbt are all Shayan Hashmi. Who runs shayz.world, and what I actually build.
 
 ## The short version
 
-My name is **Shayan Hashmi**. Online I go by **shayz** — also **shayz.crypto** on video
-platforms and **@shayzxbt** on X. I'm an independent builder, not a company: no team, no
-investors, no agency. This site is the canonical index of everything I make and every
-account that is genuinely mine.
+My name is **Shayan Hashmi**. Online I go by **shayz** — **shayz.crypto** on Instagram and
+YouTube, **shayzcrypto** on TikTok, and **@shayzxbt** on X. Those are all the same person,
+and **shayz.world** is the official site for all of them. I'm an independent builder, not a
+company: no team, no investors, no agency. This site is the canonical index of everything I
+make and every account that is genuinely mine.
 
 My work splits cleanly in two. I build **private, on-device AI apps for iOS**, and I
 write about **crypto trading and on-chain analysis**. The connective tissue is a

@@ -1,6 +1,6 @@
 # shayz
 
-> Personal site of Shayan Hashmi — handle **shayz**. Crypto trading tools and private, on-device iOS AI apps.
+> Official site of Shayan Hashmi — **shayz**, **shayz.crypto** (Instagram, YouTube), **shayzcrypto** (TikTok), **@shayzxbt** (X). Crypto trading tools and private, on-device iOS AI apps.
 
 This is the link hub: tools, communities, socials, and selected work. For the full
 biography and the verified account list, see [About](https://shayz.world/about.md).
