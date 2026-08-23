@@ -32,6 +32,21 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 
+/* Visually hidden, still read by screen readers and still present in the
+   raw HTML for crawlers. Used to finish the <h1> as a descriptive phrase
+   while the wordmark stays a single word on screen. Not display:none —
+   that would drop it from the accessibility tree entirely. */
+.vh {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 body {
   margin: 0;
   min-height: 100svh;
@@ -468,16 +483,138 @@ body.is-ready .footer   { animation-delay: 220ms; }
   list-style: none;
 }
 
-/* ── footer ────────────────────────────────────────────────*/
+/* ── footer ────────────────────────────────────────────────
+   The sub-pages add a nav here, so this wraps rather than
+   letting a third item overflow the measure.                 */
 .footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: var(--s2) var(--s4);
   margin-top: var(--s8);
   padding: var(--s4) var(--s5) 0;
   border-top: 1px solid rgb(var(--shade) / 0.10);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--muted);   /* no opacity — 0.75 would drop this to 3.45:1 */
+}
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+.footer a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 200ms var(--glass);
+}
+.footer a:hover { color: var(--ink); }
+.footer a:focus-visible {
+  outline: 2px solid var(--ochre-deep);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ── prose sub-pages (about, contact, privacy, 404) ────────
+   Same paper, same measure, same glass vocabulary — these are
+   documents rather than a link hub, so they get running text
+   and a back link instead of the accordion.                  */
+.prose {
+  padding: 0 var(--s5);
+}
+.prose h2 {
+  margin: var(--s6) 0 var(--s2);
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.prose h2:first-child { margin-top: 0; }
+.prose p,
+.prose li {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.prose p { margin: 0 0 var(--s3); }
+.prose ul {
+  margin: 0 0 var(--s3);
+  padding-left: 1.1rem;
+}
+.prose li { margin-bottom: var(--s1); }
+.prose strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+.prose a {
+  color: var(--ochre-deep);   /* 5.48:1 — the only ochre legal for text */
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(var(--shade) / 0.35);
+  transition: text-decoration-color 200ms var(--glass);
+}
+.prose a:hover { text-decoration-color: currentColor; }
+.prose a:focus-visible {
+  outline: 2px solid var(--ochre-deep);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.prose dl { margin: 0 0 var(--s3); }
+.prose dt {
+  margin-top: var(--s3);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.prose dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.prose code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: rgb(var(--shade) / 0.07);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875em;
+  color: var(--ink);
+}
+
+/* the back link above a sub-page title */
+.back {
+  display: inline-block;
+  margin-bottom: var(--s4);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 200ms var(--glass);
+}
+.back:hover { color: var(--ink); }
+.back:focus-visible {
+  outline: 2px solid var(--ochre-deep);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* A sub-page leads with a real title rather than the wordmark, so it
+   needs the serif display treatment at a calmer size than the home h1. */
+.page-title {
+  margin: 0 0 var(--s2);
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.page-sub {
+  margin: 0 0 var(--s6);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 /* ── narrow screens ───────────────────────────────────────*/
@@ -487,6 +624,8 @@ body.is-ready .footer   { animation-delay: 220ms; }
   .hero { padding: var(--s4); }
   .work__heading, .work__list, .footer { padding-left: var(--s4); padding-right: var(--s4); }
   .masthead { margin-bottom: var(--s6); }
+  .prose { padding-left: var(--s4); padding-right: var(--s4); }
+  .page-title { font-size: 1.875rem; }
 }
 
 /* Touch devices never hover, so a hover-only arrow would simply

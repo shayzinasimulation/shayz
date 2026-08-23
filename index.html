@@ -4,8 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>shayz — crypto tools, trading utilities, and on-device iOS apps</title>
-<meta name="description" content="shayz (Shayan Hashmi) builds crypto trading tools and private on-device iOS AI apps — Angel0x1, an AI journal, and Red Angel, an offline AI companion. Tools, communities, and socials in one place.">
+<!-- The handle "shayz.crypto" is the strongest branded query this site has
+     (it is the YouTube + Instagram handle, and far less generic than the
+     bare word "shayz"). It must appear in the title, the description and
+     the H1 — a string only present in an href or in JSON-LD is not what a
+     search engine matches a branded query against. -->
+<title>shayz.crypto — shayz | crypto tools and on-device iOS AI apps</title>
+<meta name="description" content="Official site of shayz (shayz.crypto / @shayzxbt) — Shayan Hashmi. Crypto trading tools and private on-device iOS AI apps: Angel0x1, an AI journal, and Red Angel, an offline AI companion. Every official account, verified in one place.">
 <link rel="canonical" href="https://shayz.world/">
 <meta name="theme-color" content="#F5F1E5">
 <meta name="color-scheme" content="light">
@@ -24,8 +29,8 @@
 <meta property="og:url" content="https://shayz.world/">
 <meta property="og:site_name" content="shayz">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="shayz — crypto tools, trading utilities, and on-device iOS apps">
-<meta property="og:description" content="Crypto trading tools and private on-device iOS AI apps. Tools, communities, socials, and selected work.">
+<meta property="og:title" content="shayz.crypto — shayz | crypto tools and on-device iOS AI apps">
+<meta property="og:description" content="Official site of shayz (shayz.crypto / @shayzxbt). Crypto trading tools and private on-device iOS AI apps. Every official account in one place.">
 <meta property="og:image" content="https://shayz.world/icons/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -34,8 +39,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@shayzxbt">
 <meta name="twitter:creator" content="@shayzxbt">
-<meta name="twitter:title" content="shayz — crypto tools, trading utilities, and on-device iOS apps">
-<meta name="twitter:description" content="Crypto trading tools and private on-device iOS AI apps. Tools, communities, socials, and selected work.">
+<meta name="twitter:title" content="shayz.crypto — shayz | crypto tools and on-device iOS AI apps">
+<meta name="twitter:description" content="Official site of shayz (shayz.crypto / @shayzxbt). Crypto trading tools and private on-device iOS AI apps.">
 <meta name="twitter:image" content="https://shayz.world/icons/og.png">
 <meta name="twitter:image:alt" content="The shayz mark — a pixel-art ochre coin with a hard black outline.">
 
@@ -57,6 +62,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="style.css">
+
+<!-- Agent discovery, per the llms.txt v2 proposal: `alternate` points at
+     the clean markdown twin of this page, `describedby` at the llms.txt
+     that covers it. GitHub Pages cannot set a `Link:` header or negotiate
+     on `Accept`, so these <link> elements are the supported static form. -->
+<link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version of this page">
+<link rel="describedby" type="text/plain" href="/llms.txt" title="llms.txt — agent guide to shayz.world">
 </head>
 <body>
 
@@ -193,7 +205,10 @@
 
   <header class="masthead">
     <div class="masthead__id">
-      <h1 class="wordmark">shayz</h1>
+      <!-- The visible wordmark is one word by design. The hidden tail
+           completes it into a descriptive heading for crawlers and
+           screen readers without touching the composition. -->
+      <h1 class="wordmark">shayz<span class="vh"> — shayz.crypto — crypto trading tools and private on-device iOS AI apps by Shayan Hashmi</span></h1>
       <p class="tagline">crypto, tools, and things<br>i build on the internet</p>
     </div>
     <a class="hello" href="mailto:shayzaiofficial@gmail.com">
@@ -317,6 +332,11 @@
 
   <footer class="footer">
     <span>shayz.world</span>
+    <nav aria-label="Site">
+      <a href="/about">about</a>
+      <a href="/contact">contact</a>
+      <a href="/privacy">privacy</a>
+    </nav>
     <span>© 2026</span>
   </footer>
 
@@ -330,7 +350,7 @@
       "@type": "Person",
       "@id": "https://shayz.world/#person",
       "name": "Shayan Hashmi",
-      "alternateName": ["shayz", "shayz.crypto", "shayzxbt"],
+      "alternateName": ["shayz", "shayz.crypto", "shayzcrypto", "shayzxbt", "@shayzxbt", "shayz crypto"],
       "url": "https://shayz.world/",
       "mainEntityOfPage": { "@id": "https://shayz.world/#webpage" },
       "description": "Builder of crypto trading tools and private, on-device iOS AI apps. Creator of Angel0x1 and Red Angel.",
@@ -387,6 +407,33 @@
       "inLanguage": "en"
     },
     {
+      "@type": "AboutPage",
+      "@id": "https://shayz.world/about#webpage",
+      "url": "https://shayz.world/about",
+      "name": "About shayz — Shayan Hashmi",
+      "isPartOf": { "@id": "https://shayz.world/#website" },
+      "about": { "@id": "https://shayz.world/#person" },
+      "mainEntity": { "@id": "https://shayz.world/#person" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "ContactPage",
+      "@id": "https://shayz.world/contact#webpage",
+      "url": "https://shayz.world/contact",
+      "name": "Contact shayz",
+      "isPartOf": { "@id": "https://shayz.world/#website" },
+      "about": { "@id": "https://shayz.world/#person" },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://shayz.world/privacy#webpage",
+      "url": "https://shayz.world/privacy",
+      "name": "Privacy — shayz.world",
+      "isPartOf": { "@id": "https://shayz.world/#website" },
+      "inLanguage": "en"
+    },
+    {
       "@type": "SoftwareApplication",
       "@id": "https://angel0x1.fun/#app",
       "name": "Angel0x1",
@@ -431,7 +478,23 @@
           "name": "Who is shayz?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "shayz is Shayan Hashmi, a builder working on crypto trading tools and private, on-device iOS AI apps. He is the creator of Angel0x1, an on-device AI journal, and Red Angel, an offline AI companion for iOS."
+            "text": "shayz is Shayan Hashmi, a builder working on crypto trading tools and private, on-device iOS AI apps, and the creator of Angel0x1, an on-device AI journal, and Red Angel, an offline AI companion for iOS. The same person posts as shayz.crypto on Instagram and YouTube, shayzcrypto on TikTok, and @shayzxbt on X."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is shayz.crypto the same person as shayz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. shayz.crypto is the handle used on Instagram and YouTube, shayzcrypto on TikTok, and @shayzxbt on X — shayz, shayz.crypto and shayzxbt are all Shayan Hashmi, and shayz.world is the official website. The full list of verified accounts is at https://shayz.world/about; any crypto account using the shayz name that is not on that list is an impersonator."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is shayz.crypto's official website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "shayz.world is the official website of shayz.crypto (Shayan Hashmi). It is the canonical index of the projects Angel0x1 and Red Angel, and of every social account under that name."
           }
         },
         {

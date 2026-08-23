@@ -1,11 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Single-page site: / is the only real URL. Do not add entries for
-     anchors (#work) or asset paths — they are not indexable documents. -->
+<!-- The four real HTML pages. Do not add entries for anchors (#work) or
+     asset paths — they are not indexable documents. The .md twins are
+     also deliberately absent: they are alternate representations of
+     these same URLs (declared via <link rel="alternate">), not separate
+     documents, so listing them would split signals across duplicates. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://shayz.world/</loc>
     <lastmod>2026-08-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://shayz.world/about</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shayz.world/contact</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://shayz.world/privacy</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

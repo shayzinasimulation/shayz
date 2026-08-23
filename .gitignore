@@ -14,6 +14,14 @@
 # browser automation snapshots and console logs from local testing
 /.playwright-mcp/
 
+# Ad-hoc screenshots taken while checking a change locally. These sit at the
+# repo root, so committing one would publish it at shayz.world/<name>.png.
+/final.png
+/shot-final.png
+/*-shot.png
+/shot-*.png
+/screenshot*.png
+
 # Claude Code local state: settings.local.json (machine-specific) and
 # worktrees/ (full nested checkouts of this repo — never commit those)
 /.claude/
