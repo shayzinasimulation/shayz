@@ -76,8 +76,13 @@ class PagesHandler(http.server.SimpleHTTPRequestHandler):
 def main() -> None:
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 
-    class Server(socketserver.TCPServer):
+    # ThreadingTCPServer, not TCPServer: a browser holds keep-alive
+    # connections open, and a single-threaded server then blocks every
+    # other request — including a `curl` in another terminal — until it
+    # times out. Found the hard way.
+    class Server(socketserver.ThreadingTCPServer):
         allow_reuse_address = True
+        daemon_threads = True
 
     with Server(("127.0.0.1", port), PagesHandler) as httpd:
         print(f"Serving {ROOT} like GitHub Pages at http://127.0.0.1:{port}")

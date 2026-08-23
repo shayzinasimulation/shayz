@@ -464,6 +464,25 @@ class LlmsTxt(unittest.TestCase):
             with self.subTest(url=url):
                 self.assertTrue((ROOT / path).is_file(), f"{url} is a dead link")
 
+    def test_the_stated_payload_size_is_actually_true(self):
+        """llms.txt tells agents the whole site costs "under 20 KB".
+
+        That is a factual claim published to third parties which decide
+        whether to fetch based on it. Prose grows; assert the number.
+        """
+        claim = re.search(r"under (\d+) KB", read("llms.txt"))
+        self.assertIsNotNone(claim, "the size claim in llms.txt was reworded")
+        budget = int(claim.group(1)) * 1024
+        total = sum(
+            len((ROOT / name).read_bytes())
+            for name in ("llms.txt", "index.md", "about.md", "contact.md", "privacy.md")
+        )
+        self.assertLess(
+            total, budget,
+            f"llms.txt claims under {claim.group(1)} KB but the files total "
+            f"{total / 1024:.1f} KB — trim them or raise the stated number",
+        )
+
     def test_robots_txt_mentions_llms_txt(self):
         self.assertIn("llms.txt", read("robots.txt"))
 
