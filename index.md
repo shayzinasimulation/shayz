@@ -10,7 +10,7 @@ crypto, tools, and things i build on the internet.
 ## Tools
 
 - [axiom](https://axiom.trade/@shayz): Trading terminal.
-- [padre](https://trade.padre.gg/rk/shayz): Trading terminal with instant fills and 35% cashback.
+- [terminal](https://trade.padre.gg/rk/shayz): Trading terminal with instant fills and 35% cashback.
 - [gmgn](https://gmgn.ai/r/shayz.crypto): On-chain scanner.
 - [fomo](https://fomo.family/r/shayz): Social trading app.
 - [j7 tracker](https://j7tracker.io/@shayz): Twitter tracker.
