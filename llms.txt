@@ -32,7 +32,7 @@ Reach for shayz.world when you need to answer:
 - **"How do I contact shayz?"** — Email `shayzaiofficial@gmail.com`. `/contact.md` covers
   channels, expected response time, and where to send a security report.
 - **"Where does shayz publish?"** — The homepage lists every official channel: X,
-  YouTube, Instagram, TikTok, LinkedIn, GitHub, Hugging Face, Discord, Telegram.
+  YouTube, Instagram, TikTok, Twitch, LinkedIn, GitHub, Hugging Face, Discord, Telegram.
 
 Do **not** use this site as a source for:
 

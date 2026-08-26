@@ -37,8 +37,9 @@ uploaded. That is the property I'm optimising for.
 I trade on-chain and share the tooling I use day to day — trading terminals, on-chain
 scanners, and social trading apps. Several links on the homepage are referral links to
 products I use myself; I'd rather say that plainly than bury it. I publish long-form
-breakdowns on YouTube, short clips on TikTok and Instagram, and think out loud daily on
-X. Discord is the main community room, with Telegram as a second.
+breakdowns on YouTube, short clips on TikTok and Instagram, stream live memecoin trading
+on Twitch, and think out loud daily on X. Discord is the main community room, with
+Telegram as a second.
 
 Nothing I publish is financial advice, and I don't manage anyone's money, run a signals
 service, or sell a course. If an account claims to be me and is doing any of those
@@ -53,6 +54,7 @@ list as the source of truth and anything absent from it as suspect:
 - YouTube — [@shayz.crypto](https://www.youtube.com/@shayz.crypto)
 - Instagram — [@shayz.crypto](https://www.instagram.com/shayz.crypto)
 - TikTok — [@shayzcrypto](https://www.tiktok.com/@shayzcrypto)
+- Twitch — [shayzcrypto](https://www.twitch.tv/shayzcrypto)
 - LinkedIn — [Shayan Hashmi](https://www.linkedin.com/in/shayan-hashmi-062b0730a/)
 - GitHub — [shayzinasimulation](https://github.com/shayzinasimulation)
 - Hugging Face — [shayzinasimulation](https://huggingface.co/shayzinasimulation)

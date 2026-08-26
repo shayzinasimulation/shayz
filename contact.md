@@ -19,11 +19,16 @@ get filtered.
 - **X — [@shayzxbt](https://x.com/shayzxbt)**: Quick questions and short replies. Fastest
   way to get my attention, but a poor place for anything long or private. DMs are open
   but crowded.
+- **Telegram — [@shayzcrypto](https://t.me/shayzcrypto)**: My direct line for quick
+  queries — message me here rather than the community room if it's meant just for me.
 - **Discord — [the main community](https://discord.gg/aCmMXXzbb9)**: Best for app help,
   since other users can answer too and the answer stays searchable for the next person
   with the same question.
 - **Telegram — [the second room](https://t.me/+qpDovqrgZlc3MTU0)**: A quieter overflow
   room from Discord. I check it less often.
+- **Twitch — [shayzcrypto](https://www.twitch.tv/shayzcrypto)**: Where I stream live
+  memecoin trading. Not a support channel, but the best place to watch how I actually
+  trade in real time.
 - **GitHub — [shayzinasimulation](https://github.com/shayzinasimulation)**: Open an issue
   for anything reproducible in code. A public issue with steps to reproduce is more
   useful to me than a private description.
