@@ -37,6 +37,11 @@
 .env
 .env.*
 
+# Python bytecode from the test suite. These sit under tests/, so committing
+# them would publish .pyc files at shayz.world/tests/__pycache__/…
+__pycache__/
+*.pyc
+
 # Build-only font blobs for tools/build_icons.py. The site loads these faces
 # from Google Fonts at runtime, so shipping them here would just be ~110KB of
 # dead weight served on the public domain. tools/build_icons.py documents how
