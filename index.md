@@ -29,8 +29,14 @@ Some of these are referral links to products I use myself.
 - [YouTube — @shayz.crypto](https://www.youtube.com/@shayz.crypto): Long-form breakdowns.
 - [Instagram — @shayz.crypto](https://www.instagram.com/shayz.crypto): Work in progress.
 - [TikTok — @shayzcrypto](https://www.tiktok.com/@shayzcrypto): Short clips.
+- [Twitch — shayzcrypto](https://www.twitch.tv/shayzcrypto): Live trading memecoins.
 - [LinkedIn — Shayan Hashmi](https://www.linkedin.com/in/shayan-hashmi-062b0730a/): The formal one.
 - [Hugging Face — shayzinasimulation](https://huggingface.co/shayzinasimulation): Models and weights.
+
+## Queries
+
+- [Telegram — @shayzcrypto](https://t.me/shayzcrypto): DM me directly.
+- [Email](mailto:shayzaiofficial@gmail.com): For anything longer.
 
 ## Selected work
 

@@ -824,8 +824,8 @@ class VisualDesignPreserved(unittest.TestCase):
 
     def test_all_original_link_rows_still_present(self):
         markup = read("index.html")
-        self.assertEqual(len(re.findall(r'<details class="row"', markup)), 3)
-        for label in ("tools", "communities", "socials"):
+        self.assertEqual(len(re.findall(r'<details class="row"', markup)), 4)
+        for label in ("tools", "communities", "socials", "queries"):
             self.assertIn(f'class="row__label">{label}<', markup)
 
     def test_row_counts_match_the_entries_they_describe(self):
